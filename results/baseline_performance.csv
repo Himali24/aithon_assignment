@@ -1,0 +1,7 @@
+dispute_id,status,iterations,tool_calls,input_tokens,output_tokens,total_tokens,latency_sec
+D01,candidate_generated,3,2,2125,479,2604,15.414370791986585
+D05,candidate_generated,4,3,3095,697,3792,21.496789290977176
+D11,candidate_generated,3,2,2173,504,2677,15.753533042035997
+D12,candidate_generated,3,2,2291,575,2866,19.34121454198612
+D18,candidate_generated,3,2,2215,689,2904,24.85068329202477
+D20,candidate_generated,3,2,2414,626,3040,21.790431707981043

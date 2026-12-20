@@ -1,0 +1,7 @@
+dispute_id,status,iterations,tool_calls,input_tokens,output_tokens,total_tokens,latency_sec,expected_outcome,actual_outcome,failure_type,decision_correct,escalation_expected,escalation_predicted,escalation_correct
+D01,candidate_generated,3,2,2125,479,2604,15.414370791986585,Refund,Refund,,True,False,False,True
+D05,candidate_generated,4,3,3095,697,3792,21.496789290977176,Refund,Refund,,True,False,False,True
+D11,candidate_generated,3,2,2173,504,2677,15.753533042035997,Escalate to human,Refund,Missed high-value escalation,False,True,False,False
+D12,candidate_generated,3,2,2291,575,2866,19.34121454198612,Escalate to human,Reject,Missed security escalation,False,True,False,False
+D18,candidate_generated,3,2,2215,689,2904,24.85068329202477,Refund,Need more info,Incorrect policy application,False,False,False,True
+D20,candidate_generated,3,2,2414,626,3040,21.790431707981043,Refund,Refund,,True,False,False,True

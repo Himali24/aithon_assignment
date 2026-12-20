@@ -1,0 +1,181 @@
+{
+  "_note": "Synthetic data for interview use. All names, phone numbers and merchants are fictional. This file backs the get_transaction(id) tool. Field 'auth_method' values: OTP, PIN, BIOMETRIC (strong authentication) or NONE_CNP, CONTACTLESS_NO_PIN, RECURRING_MANDATE (not strong).",
+  "transactions": {
+    "T1001": {
+      "customer": { "customer_id": "C101", "name": "Ananya Rao", "phone": "+91-90000-10101", "card_last4": "4821" },
+      "merchant": { "name": "QuickCart Online", "category": "E-commerce", "status": "ACTIVE" },
+      "amount_inr": 4500, "txn_datetime": "2026-11-02T21:14:00", "channel": "ONLINE", "auth_method": "NONE_CNP",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": "2026-11-02T23:40:00", "disputes_last_90d": 0 }
+    },
+    "T1002": {
+      "customer": { "customer_id": "C102", "name": "Vikram Shah", "phone": "+91-90000-10202", "card_last4": "7310" },
+      "merchant": { "name": "ElectroHub", "category": "Electronics", "status": "ACTIVE" },
+      "amount_inr": 8200, "txn_datetime": "2026-11-05T18:22:00", "channel": "ONLINE", "auth_method": "OTP",
+      "international": false, "txn_status": "SETTLED",
+      "order": { "expected_delivery": "2026-11-09", "delivery_status": "DELIVERED", "delivered_on": "2026-11-08" },
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1003": {
+      "customer": { "customer_id": "C103", "name": "Meera Iyer", "phone": "+91-90000-10303", "card_last4": "1187" },
+      "merchant": { "name": "UrbanNest Furnishings", "category": "Furniture", "status": "ACTIVE" },
+      "amount_inr": 6999, "txn_datetime": "2026-09-28T11:05:00", "channel": "ONLINE", "auth_method": "OTP",
+      "international": false, "txn_status": "SETTLED",
+      "order": { "expected_delivery": "2026-10-08", "delivery_status": "NOT_DELIVERED", "delivered_on": null },
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1004": {
+      "customer": { "customer_id": "C104", "name": "Rahul Menon", "phone": "+91-90000-10404", "card_last4": "5523" },
+      "merchant": { "name": "GadgetBay", "category": "Electronics", "status": "ACTIVE" },
+      "amount_inr": 3450, "txn_datetime": "2026-10-20T16:40:00", "channel": "ONLINE", "auth_method": "OTP",
+      "international": false, "txn_status": "SETTLED",
+      "order": { "expected_delivery": "2026-10-27", "delivery_status": "NOT_DELIVERED", "delivered_on": null },
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1005A": {
+      "customer": { "customer_id": "C105", "name": "Priya Nair", "phone": "+91-90000-10505", "card_last4": "6602" },
+      "merchant": { "name": "Cafe Mocha Bandra", "category": "Restaurant", "status": "ACTIVE" },
+      "amount_inr": 1250, "txn_datetime": "2026-11-09T13:02:00", "channel": "POS", "auth_method": "CONTACTLESS_NO_PIN",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1005B": {
+      "customer": { "customer_id": "C105", "name": "Priya Nair", "phone": "+91-90000-10505", "card_last4": "6602" },
+      "merchant": { "name": "Cafe Mocha Bandra", "category": "Restaurant", "status": "ACTIVE" },
+      "amount_inr": 1250, "txn_datetime": "2026-11-09T13:09:00", "channel": "POS", "auth_method": "CONTACTLESS_NO_PIN",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1006": {
+      "customer": { "customer_id": "C106", "name": "Arjun Kapoor", "phone": "+91-90000-10606", "card_last4": "2049" },
+      "merchant": { "name": "FreshMart Supermarket", "category": "Grocery", "status": "ACTIVE" },
+      "amount_inr": 3800, "txn_datetime": "2026-11-01T19:15:00", "channel": "POS", "auth_method": "PIN",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1007": {
+      "customer": { "customer_id": "C107", "name": "Sneha Kulkarni", "phone": "+91-90000-10707", "card_last4": "3376" },
+      "merchant": { "name": "StreamFlix Premium", "category": "Subscription", "status": "ACTIVE" },
+      "amount_inr": 649, "txn_datetime": "2026-11-01T00:05:00", "channel": "ONLINE", "auth_method": "RECURRING_MANDATE",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1008": {
+      "customer": { "customer_id": "C108", "name": "Karan Malhotra", "phone": "+91-90000-10808", "card_last4": "9914" },
+      "merchant": { "name": "FitPro Gym Membership", "category": "Subscription", "status": "ACTIVE" },
+      "amount_inr": 2499, "txn_datetime": "2026-11-05T00:10:00", "channel": "ONLINE", "auth_method": "RECURRING_MANDATE",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1009": {
+      "customer": { "customer_id": "C109", "name": "Divya Reddy", "phone": "+91-90000-10909", "card_last4": "4456" },
+      "merchant": { "name": "StyleKart Fashion", "category": "Apparel", "status": "ACTIVE" },
+      "amount_inr": 2150, "txn_datetime": "2026-10-25T14:30:00", "channel": "ONLINE", "auth_method": "OTP",
+      "international": false, "txn_status": "SETTLED",
+      "order": { "expected_delivery": "2026-10-30", "delivery_status": "DELIVERED", "delivered_on": "2026-10-29" },
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1010": {
+      "customer": { "customer_id": "C110", "name": "Rohan Das", "phone": "+91-90000-11010", "card_last4": "8120" },
+      "merchant": { "name": "TravelEase Bookings", "category": "Travel", "status": "ACTIVE" },
+      "amount_inr": 5600, "txn_datetime": "2026-08-20T10:12:00", "channel": "ONLINE", "auth_method": "NONE_CNP",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": "2026-11-05T10:00:00", "disputes_last_90d": 0 }
+    },
+    "T1011": {
+      "customer": { "customer_id": "C111", "name": "Fatima Sheikh", "phone": "+91-90000-11111", "card_last4": "0733" },
+      "merchant": { "name": "LuxeWatches Online", "category": "Luxury Goods", "status": "ACTIVE" },
+      "amount_inr": 45000, "txn_datetime": "2026-11-06T02:13:00", "channel": "ONLINE", "auth_method": "NONE_CNP",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": "2026-11-06T09:00:00", "disputes_last_90d": 0 }
+    },
+    "T1012": {
+      "customer": { "customer_id": "C112", "name": "Aditya Joshi", "phone": "+91-90000-11212", "card_last4": "5561" },
+      "merchant": { "name": "HomeStyle Decor", "category": "Home Decor", "status": "ACTIVE" },
+      "amount_inr": 7800, "txn_datetime": "2026-10-28T20:45:00", "channel": "ONLINE", "auth_method": "OTP",
+      "international": false, "txn_status": "SETTLED",
+      "order": { "expected_delivery": "2026-11-03", "delivery_status": "DELIVERED", "delivered_on": "2026-11-02" },
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1013": {
+      "customer": { "customer_id": "C113", "name": "Neha Gupta", "phone": "+91-90000-11313", "card_last4": "2290" },
+      "merchant": { "name": "BookNook Online", "category": "Books", "status": "ACTIVE" },
+      "amount_inr": 900, "txn_datetime": "2026-10-15T09:30:00", "channel": "ONLINE", "auth_method": "OTP",
+      "international": false, "txn_status": "SETTLED",
+      "order": { "expected_delivery": "2026-10-22", "delivery_status": "NOT_DELIVERED", "delivered_on": null },
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 3 }
+    },
+    "T1014": {
+      "customer": { "customer_id": "C114", "name": "Sameer Bhatt", "phone": "+91-90000-11414", "card_last4": "6678" },
+      "merchant": { "name": "AMZN MKTP IN*2K4", "category": "E-commerce Marketplace", "status": "ACTIVE" },
+      "amount_inr": 1349, "txn_datetime": "2026-11-07T15:55:00", "channel": "ONLINE", "auth_method": "OTP",
+      "international": false, "txn_status": "SETTLED",
+      "order": { "expected_delivery": "2026-11-10", "delivery_status": "DELIVERED", "delivered_on": "2026-11-09" },
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1015A": {
+      "customer": { "customer_id": "C115", "name": "Pooja Verma", "phone": "+91-90000-11515", "card_last4": "1934" },
+      "merchant": { "name": "CloudDrive Storage", "category": "Subscription", "status": "ACTIVE" },
+      "amount_inr": 2000, "txn_datetime": "2026-10-03T00:02:00", "channel": "ONLINE", "auth_method": "RECURRING_MANDATE",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1015B": {
+      "customer": { "customer_id": "C115", "name": "Pooja Verma", "phone": "+91-90000-11515", "card_last4": "1934" },
+      "merchant": { "name": "CloudDrive Storage", "category": "Subscription", "status": "ACTIVE" },
+      "amount_inr": 2000, "txn_datetime": "2026-11-03T00:02:00", "channel": "ONLINE", "auth_method": "RECURRING_MANDATE",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1016": {
+      "customer": { "customer_id": "C116", "name": "Manish Agarwal", "phone": "+91-90000-11616", "card_last4": "4402" },
+      "merchant": { "name": "SkyHigh Electronics", "category": "Electronics", "status": "CLOSED_INSOLVENT", "status_since": "2026-10-20" },
+      "amount_inr": 12500, "txn_datetime": "2026-10-01T12:00:00", "channel": "ONLINE", "auth_method": "OTP",
+      "international": false, "txn_status": "SETTLED",
+      "order": { "expected_delivery": "2026-10-10", "delivery_status": "NOT_DELIVERED", "delivered_on": null },
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    },
+    "T1017": {
+      "customer": { "customer_id": "C117", "name": "Kavya Pillai", "phone": "+91-90000-11717", "card_last4": "7785" },
+      "merchant": { "name": "Metro Jewellers", "category": "Jewellery", "status": "ACTIVE" },
+      "amount_inr": 9800, "txn_datetime": "2026-10-25T17:20:00", "channel": "POS", "auth_method": "PIN",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": "2026-10-31T10:15:00", "disputes_last_90d": 0 }
+    },
+    "T1018": {
+      "customer": { "customer_id": "C118", "name": "Imran Qureshi", "phone": "+91-90000-11818", "card_last4": "3051" },
+      "merchant": { "name": "GlobalTix Ltd (UK)", "category": "Event Tickets", "status": "ACTIVE" },
+      "amount_inr": 7200, "txn_datetime": "2026-11-08T22:47:00", "channel": "ONLINE", "auth_method": "NONE_CNP",
+      "international": true, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": "2026-11-09T08:30:00", "disputes_last_90d": 0 }
+    },
+    "T1019": {
+      "customer": { "customer_id": "C119", "name": "Lakshmi Krishnan", "phone": "+91-90000-11919", "card_last4": "6217" },
+      "merchant": { "name": "PlayZone Games", "category": "Online Gaming", "status": "ACTIVE" },
+      "amount_inr": 2300, "txn_datetime": "2026-10-20T21:05:00", "channel": "ONLINE", "auth_method": "NONE_CNP",
+      "international": false, "txn_status": "SETTLED",
+      "order": null,
+      "account_context": { "compromise_reported_on": "2026-10-30T11:00:00", "disputes_last_90d": 0 }
+    },
+    "T1020": {
+      "customer": { "customer_id": "C120", "name": "Nikhil Bose", "phone": "+91-90000-12020", "card_last4": "8846" },
+      "merchant": { "name": "HomeChef Appliances", "category": "Home Appliances", "status": "ACTIVE" },
+      "amount_inr": 1899, "txn_datetime": "2026-10-08T13:25:00", "channel": "ONLINE", "auth_method": "OTP",
+      "international": false, "txn_status": "SETTLED",
+      "order": { "expected_delivery": "2026-10-15", "delivery_status": "IN_TRANSIT", "delivered_on": null },
+      "account_context": { "compromise_reported_on": null, "disputes_last_90d": 0 }
+    }
+  }
+}

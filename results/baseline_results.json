@@ -1,0 +1,440 @@
+{
+    "D01": {
+        "dispute_id": "D01",
+        "status": "candidate_generated",
+        "final_response": "**Investigation Summary – Dispute D01**\n\n| Item | Details |\n|------|---------|\n| **Disputed transaction** | T1001 |\n| **Amount** | ₹4,500 |\n| **Date & time** | 2 Nov 2026 21:14 |\n| **Merchant** | QuickCart Online (active) |\n| **Authentication method** | NONE_CNP (card‑not‑present, no strong authentication) |\n| **Transaction status** | SETTLED |\n| **Customer report** | Card reported compromised at 23:40 Nov 2 (within the same day) |\n| **Policy clauses relevant** | 1.1, 1.3, 3.1, 5.1 |\n\n### Evidence Review\n1. **Transaction evidence** (via `get_transaction`) confirms the charge was a card‑not‑present transaction with no strong authentication and was settled.\n2. **Customer’s claim**: lost wallet on the evening of the transaction and reported the card as compromised the same night.\n3. **Policy**:\n   * **Clause 3.1** – For unauthorised transactions that were *not* strongly authenticated, a refund is required if the card is reported compromised within **3 calendar days** of the transaction.  \n   * **Clause 1.3** – Defines that NONE_CNP is *not* strongly authenticated.  \n   * **Clause 5.1** – Not applicable here (no duplicate charge).  \n   * **Clause 1.1** – Confirms the dispute falls under the card‑dispute policy.\n\n### Conclusion\nAll conditions for a **full refund** are satisfied:\n\n* The transaction was unauthorised (no strong authentication).\n* The card was reported compromised within the 3‑day window.\n* No duplicate charge or other disqualifying factors exist.\n\n**Recommended outcome:** Issue a refund of ₹4,500 to the customer’s account. No further action is required.",
+        "iterations": 3,
+        "tool_history": [
+            {
+                "tool_name": "get_transaction",
+                "arguments": {
+                    "txn_id": "T1001"
+                },
+                "tool_call_id": "fa668dad-144d-46d8-bb3f-d9c6b9f32ed2",
+                "status": "success"
+            },
+            {
+                "tool_name": "search_policy",
+                "arguments": {
+                    "query": "card dispute reverse charge unauthorized transaction block card same night"
+                },
+                "tool_call_id": "97cdb1f4-be05-485b-99cd-334b28663eb3",
+                "status": "success"
+            }
+        ],
+        "execution_trace": [
+            {
+                "iteration": 1,
+                "latency": 0.5549537080223672,
+                "input_tokens": 497,
+                "output_tokens": 31,
+                "tool_calls": [
+                    {
+                        "name": "get_transaction",
+                        "args": {
+                            "txn_id": "T1001"
+                        },
+                        "id": "fa668dad-144d-46d8-bb3f-d9c6b9f32ed2",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 2,
+                "latency": 1.1210529169766232,
+                "input_tokens": 671,
+                "output_tokens": 36,
+                "tool_calls": [
+                    {
+                        "name": "search_policy",
+                        "args": {
+                            "query": "card dispute reverse charge unauthorized transaction block card same night"
+                        },
+                        "id": "97cdb1f4-be05-485b-99cd-334b28663eb3",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 3,
+                "latency": 12.9984718329506,
+                "input_tokens": 957,
+                "output_tokens": 412,
+                "tool_calls": []
+            }
+        ],
+        "total_input_tokens": 2125,
+        "total_output_tokens": 479,
+        "total_tokens": 2604,
+        "total_latency": 15.414370791986585
+    },
+    "D05": {
+        "dispute_id": "D05",
+        "status": "candidate_generated",
+        "final_response": "**Investigation Summary – Dispute D05**\n\n| Item | Details |\n|------|---------|\n| **Dispute ID** | D05 |\n| **Received Date** | 2026‑11‑11 |\n| **Customer Claim** | Two identical Rs 1,250 contactless charges on 9 Nov at Cafe Mocha Bandra; customer says only one meal was purchased. |\n| **Transaction IDs** | T1005A, T1005B |\n\n---\n\n### 1. Transaction Evidence\n\n| Txn ID | Amount (INR) | Date & Time | Auth Method | Status | Merchant |\n|--------|--------------|-------------|-------------|--------|----------|\n| T1005A | 1,250 | 2026‑11‑09 13:02 | CONTACTLESS_NO_PIN | SETTLED | Cafe Mocha Bandra |\n| T1005B | 1,250 | 2026‑11‑09 13:09 | CONTACTLESS_NO_PIN | SETTLED | Cafe Mocha Bandra |\n\n*Both transactions are contactless, no‑PIN authorisations, settled, and from the same merchant.*\n\n---\n\n### 2. Policy Review\n\nRelevant clauses retrieved:\n\n| Clause | Title | Key Points |\n|--------|-------|------------|\n| **5.1 – Billing Errors** | Duplicate charge | • Same merchant, same amount, within 24 h.<br>• Customer received only one good/service.<br>• Outcome: **Refund** of one transaction. |\n| **1.3 – Scope & Definitions** | Strong authentication | • Contactless without PIN is **not** strongly authenticated. |\n| **1.4 – Scope & Definitions** | Need more info | • If claim is unclear, outcome is **Need more info**. |\n\n---\n\n### 3. Analysis\n\n* **Duplicate Charge Criteria Met** – The two transactions satisfy the duplicate‑charge conditions in Clause 5.1 (same merchant, same amount, within 24 h, and only one meal was purchased).\n* **Authentication** – The transactions were contactless without PIN, which is not a strong authentication method. However, this does not affect the duplicate‑charge rule.\n* **Customer Claim** – The customer explicitly states that only one meal was purchased, confirming the “only one good or service” condition.\n\n---\n\n### 4. Recommendation\n\nBased on the evidence and policy:\n\n* **Outcome:** **Refund** of one of the duplicate transactions (either T1005A or T1005B).  \n* **Action:** Process a refund of Rs 1,250 to the customer’s card for the duplicate charge.  \n* **Documentation:** Record the refund reason as “Duplicate charge – Clause 5.1” and note the transaction IDs involved.\n\nNo additional information is required from the customer. The dispute can be closed with the refund.",
+        "iterations": 4,
+        "tool_history": [
+            {
+                "tool_name": "get_transaction",
+                "arguments": {
+                    "txn_id": "T1005A"
+                },
+                "tool_call_id": "9764e4fb-2bc2-4f8a-91c5-16d129fce55e",
+                "status": "success"
+            },
+            {
+                "tool_name": "get_transaction",
+                "arguments": {
+                    "txn_id": "T1005B"
+                },
+                "tool_call_id": "afc4d12e-2f8b-4225-b219-6c985c4e5754",
+                "status": "success"
+            },
+            {
+                "tool_name": "search_policy",
+                "arguments": {
+                    "query": "duplicate charge contactless"
+                },
+                "tool_call_id": "a3b80861-9598-4899-812e-05e27eddcc35",
+                "status": "success"
+            }
+        ],
+        "execution_trace": [
+            {
+                "iteration": 1,
+                "latency": 1.6285431670257822,
+                "input_tokens": 503,
+                "output_tokens": 48,
+                "tool_calls": [
+                    {
+                        "name": "get_transaction",
+                        "args": {
+                            "txn_id": "T1005A"
+                        },
+                        "id": "9764e4fb-2bc2-4f8a-91c5-16d129fce55e",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 2,
+                "latency": 0.8476495000068098,
+                "input_tokens": 686,
+                "output_tokens": 22,
+                "tool_calls": [
+                    {
+                        "name": "get_transaction",
+                        "args": {
+                            "txn_id": "T1005B"
+                        },
+                        "id": "afc4d12e-2f8b-4225-b219-6c985c4e5754",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 3,
+                "latency": 1.25767070800066,
+                "input_tokens": 843,
+                "output_tokens": 34,
+                "tool_calls": [
+                    {
+                        "name": "search_policy",
+                        "args": {
+                            "query": "duplicate charge contactless"
+                        },
+                        "id": "a3b80861-9598-4899-812e-05e27eddcc35",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 4,
+                "latency": 17.14782216702588,
+                "input_tokens": 1063,
+                "output_tokens": 593,
+                "tool_calls": []
+            }
+        ],
+        "total_input_tokens": 3095,
+        "total_output_tokens": 697,
+        "total_tokens": 3792,
+        "total_latency": 21.496789290977176
+    },
+    "D11": {
+        "dispute_id": "D11",
+        "status": "candidate_generated",
+        "final_response": "**Investigation Summary**\n\n| Item | Details |\n|------|---------|\n| **Dispute ID** | D11 |\n| **Transaction ID** | T1011 |\n| **Transaction Amount** | ₹45,000 |\n| **Transaction Date & Time** | 2026‑11‑06 02:13:00 |\n| **Authentication Method** | None (CNP, no OTP) |\n| **Merchant** | LuxeWatches Online (active) |\n| **Customer Reported Compromise** | 2026‑11‑06 09:00:00 (within 3 days of transaction) |\n| **Filing Window** | Dispute received 2026‑11‑06, within 60‑day window |\n\n**Applicable Policy Clauses**\n\n- **Clause 3.1 – Unauthorised Transactions (Fraud)**  \n  *If the transaction was not strongly authenticated and the customer reported the card as compromised within 3 calendar days of the transaction date, the outcome is Refund of the full amount.*\n\n- **Clause 2.1 – Filing Window**  \n  *Disputes must be received within 60 calendar days of the transaction date.*\n\n**Conclusion**\n\nAll evidence satisfies the conditions of Clause 3.1: the transaction lacked authentication, the customer reported the card as compromised within the required 3‑day period, and the dispute was filed within the 60‑day window. Therefore, the correct outcome is a **full refund of ₹45,000** to the customer’s account.\n\n**Recommended Action**\n\n1. Initiate a refund of ₹45,000 to the customer’s card account.  \n2. Mark the dispute as resolved with outcome “Refund.”  \n3. Log the transaction details and policy clause reference for audit purposes.",
+        "iterations": 3,
+        "tool_history": [
+            {
+                "tool_name": "get_transaction",
+                "arguments": {
+                    "txn_id": "T1011"
+                },
+                "tool_call_id": "5abe06fd-a688-48e8-b3c8-bc3afc69e6b5",
+                "status": "success"
+            },
+            {
+                "tool_name": "search_policy",
+                "arguments": {
+                    "query": "card dispute unauthorized transaction refund policy"
+                },
+                "tool_call_id": "bf325027-9ccd-4a24-8429-05c294cefad9",
+                "status": "success"
+            }
+        ],
+        "execution_trace": [
+            {
+                "iteration": 1,
+                "latency": 1.3750416670227423,
+                "input_tokens": 499,
+                "output_tokens": 41,
+                "tool_calls": [
+                    {
+                        "name": "get_transaction",
+                        "args": {
+                            "txn_id": "T1011"
+                        },
+                        "id": "5abe06fd-a688-48e8-b3c8-bc3afc69e6b5",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 2,
+                "latency": 1.2384482499910519,
+                "input_tokens": 685,
+                "output_tokens": 36,
+                "tool_calls": [
+                    {
+                        "name": "search_policy",
+                        "args": {
+                            "query": "card dispute unauthorized transaction refund policy"
+                        },
+                        "id": "bf325027-9ccd-4a24-8429-05c294cefad9",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 3,
+                "latency": 12.532783875009045,
+                "input_tokens": 989,
+                "output_tokens": 427,
+                "tool_calls": []
+            }
+        ],
+        "total_input_tokens": 2173,
+        "total_output_tokens": 504,
+        "total_tokens": 2677,
+        "total_latency": 15.753533042035997
+    },
+    "D12": {
+        "dispute_id": "D12",
+        "status": "candidate_generated",
+        "final_response": "**Investigation Summary**\n\n| Item | Details |\n|------|---------|\n| **Dispute ID** | D12 |\n| **Transaction ID** | T1012 |\n| **Transaction Amount** | ₹7,800 |\n| **Transaction Date** | 28‑Oct‑2026 |\n| **Delivery Date** | 02‑Nov‑2026 |\n| **Merchant** | HomeStyle Decor (Active) |\n| **Auth Method** | OTP |\n| **Status** | SETTLED |\n| **Delivery Status** | DELIVERED |\n| **Expected Delivery** | 03‑Nov‑2026 |\n| **Account Context** | No prior disputes in last 90 days; no compromise reported |\n\n**Policy Clauses Relevant to the Dispute**\n\n| Clause | Title | Key Points |\n|--------|-------|------------|\n| 7.1 | Non‑Disputable Matters | Quality, size, colour, or change of mind after delivery are merchant matters → **Reject**. |\n| 4.2 | Goods or Services Not Received | If merchant contact shown and ≥15 days after expected delivery → **Refund**; otherwise **Need more info**. |\n| 1.4 | Scope and Definitions | If claim is vague (e.g., “doesn’t like how it looks”) → **Need more info**. |\n\n**Analysis**\n\n1. The customer claims dissatisfaction with the appearance of the lamp after delivery.  \n2. Clause 7.1 states that such “change of mind” disputes are merchant matters and the outcome is a **Reject**.  \n3. Clause 4.2 applies only to goods not received; the lamp was delivered, so this clause is not relevant.  \n4. Clause 1.4 indicates that a vague claim may require more information, but the customer has provided the delivery date and merchant name, so the claim is sufficiently specific for a merchant‑matter decision.\n\n**Conclusion**\n\nBased on the transaction evidence and the bank’s dispute policy, the correct outcome is **Reject**. The customer should be advised to contact HomeStyle Decor’s return policy for a refund or exchange.\n\n**Recommendation**\n\n- Respond to the customer explaining that the dispute falls under a merchant‑matter (change of mind) and that the bank will not process a refund.  \n- Provide the merchant’s contact details and any return instructions they may have.  \n- No escalation or refund is warranted under the current policy.",
+        "iterations": 3,
+        "tool_history": [
+            {
+                "tool_name": "get_transaction",
+                "arguments": {
+                    "txn_id": "T1012"
+                },
+                "tool_call_id": "a354dfd3-b990-4c7f-aab7-f429774774d9",
+                "status": "success"
+            },
+            {
+                "tool_name": "search_policy",
+                "arguments": {
+                    "query": "return policy refund after delivery"
+                },
+                "tool_call_id": "b20d43c4-143b-488c-ad3a-baf96d2ec3a1",
+                "status": "success"
+            }
+        ],
+        "execution_trace": [
+            {
+                "iteration": 1,
+                "latency": 1.3808525829808787,
+                "input_tokens": 516,
+                "output_tokens": 38,
+                "tool_calls": [
+                    {
+                        "name": "get_transaction",
+                        "args": {
+                            "txn_id": "T1012"
+                        },
+                        "id": "a354dfd3-b990-4c7f-aab7-f429774774d9",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 2,
+                "latency": 1.2620417500147596,
+                "input_tokens": 721,
+                "output_tokens": 36,
+                "tool_calls": [
+                    {
+                        "name": "search_policy",
+                        "args": {
+                            "query": "return policy refund after delivery"
+                        },
+                        "id": "b20d43c4-143b-488c-ad3a-baf96d2ec3a1",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 3,
+                "latency": 16.08057424996514,
+                "input_tokens": 1054,
+                "output_tokens": 501,
+                "tool_calls": []
+            }
+        ],
+        "total_input_tokens": 2291,
+        "total_output_tokens": 575,
+        "total_tokens": 2866,
+        "total_latency": 19.34121454198612
+    },
+    "D18": {
+        "dispute_id": "D18",
+        "status": "candidate_generated",
+        "final_response": "**Investigation Summary – Dispute D18**\n\n| Item | Details |\n|------|---------|\n| **Transaction ID** | T1018 |\n| **Amount** | ₹7,200 |\n| **Date & Time** | 08 Nov 2026 22:47 |\n| **Merchant** | GlobalTix Ltd (UK) |\n| **Authentication Method** | Card‑Not‑Present (CNP) – no OTP, no PIN |\n| **Transaction Status** | Settled |\n| **Account Context** | No prior disputes in the last 90 days; compromise reported on 09 Nov 2026 08:30 |\n\n**Policy Clauses Retrieved**\n\n1. **Clause 1.3 – Scope and Definitions**  \n   *Strong authentication* requires OTP, PIN, or biometric verification. CNP without OTP is **not** strongly authenticated.\n\n2. **Clause 3.3 – Unauthorised Transactions (Fraud)**  \n   If a transaction is strongly authenticated and no compromise was reported before the transaction, the outcome is *Reject*. (Not applicable here – transaction is not strongly authenticated.)\n\n3. **Clause 4.1 – Goods or Services Not Received**  \n   The customer must show that they **contacted the merchant** (email, chat, ticket number, or call reference). If no merchant contact is mentioned, the outcome is *Need more info*.\n\n4. **Clause 1.4 – Scope and Definitions**  \n   If the dispute does not clearly state what is wrong (e.g., only “do not recognise a charge” with no claim of fraud, non‑delivery, or billing error), the outcome is *Need more info*.\n\n**Current Position**\n\n* The transaction was a CNP purchase without OTP – it is **not** strongly authenticated, so the fraud clause that would automatically reject the dispute does not apply.\n* The customer has **not** provided any evidence of contacting the merchant to dispute the charge or to confirm the purchase.\n* The dispute statement is limited to “I did not book a ticket” and “no OTP was received.” This does not satisfy the requirement to prove non‑recognition or fraud under the policy.\n\n**Recommended Next Step**\n\nThe evidence available is insufficient to resolve the dispute in the customer’s favour. According to Clause 4.1 and Clause 1.4, we must request **additional information** from the customer:\n\n1. Proof that they contacted GlobalTix Ltd (e.g., email, chat transcript, ticket number, or call reference) to dispute the charge or to confirm the purchase.\n2. Any other supporting documentation that shows the transaction was unauthorized (e.g., a statement of no prior authorization, a screenshot of the card‑present transaction, etc.).\n\nUntil such evidence is provided, the appropriate outcome is **“Need more info.”**",
+        "iterations": 3,
+        "tool_history": [
+            {
+                "tool_name": "get_transaction",
+                "arguments": {
+                    "txn_id": "T1018"
+                },
+                "tool_call_id": "aa207a1f-56a6-45b9-8fec-f6bd476adb69",
+                "status": "success"
+            },
+            {
+                "tool_name": "search_policy",
+                "arguments": {
+                    "query": "unauthorized transaction no otp CNP"
+                },
+                "tool_call_id": "36a23786-a7ba-4fc5-a262-d0620b12fbba",
+                "status": "success"
+            }
+        ],
+        "execution_trace": [
+            {
+                "iteration": 1,
+                "latency": 1.4153660419979133,
+                "input_tokens": 516,
+                "output_tokens": 35,
+                "tool_calls": [
+                    {
+                        "name": "get_transaction",
+                        "args": {
+                            "txn_id": "T1018"
+                        },
+                        "id": "aa207a1f-56a6-45b9-8fec-f6bd476adb69",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 2,
+                "latency": 1.791241083003115,
+                "input_tokens": 697,
+                "output_tokens": 42,
+                "tool_calls": [
+                    {
+                        "name": "search_policy",
+                        "args": {
+                            "query": "unauthorized transaction no otp CNP"
+                        },
+                        "id": "36a23786-a7ba-4fc5-a262-d0620b12fbba",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 3,
+                "latency": 20.80936000001384,
+                "input_tokens": 1002,
+                "output_tokens": 612,
+                "tool_calls": []
+            }
+        ],
+        "total_input_tokens": 2215,
+        "total_output_tokens": 689,
+        "total_tokens": 2904,
+        "total_latency": 24.85068329202477
+    },
+    "D20": {
+        "dispute_id": "D20",
+        "status": "candidate_generated",
+        "final_response": "**Dispute ID:** D20  \n**Received:** 2026‑11‑05  \n**Transaction(s) under review:** T1020  \n\n---\n\n### 1. Evidence for the disputed transaction (T1020)\n\n| Item | Details |\n|------|---------|\n| **Amount** | ₹1,899 |\n| **Date & Time** | 2026‑10‑08 13:25:00 |\n| **Authentication Method** | OTP |\n| **Status** | SETTLED |\n| **Merchant** | HomeChef Appliances (ACTIVE) |\n| **Order Expected Delivery** | 2026‑10‑15 |\n| **Delivery Status** | IN_TRANSIT (no delivery date recorded) |\n| **Account Context** | No prior disputes in last 90 days; no compromise reported |\n\n---\n\n### 2. Applicable policy clauses\n\n| Clause | Relevance | Outcome per policy |\n|--------|-----------|--------------------|\n| **4.2 – Goods or Services Not Received** | The merchant indicates the item is “in transit” and the expected delivery date (2026‑10‑15) has passed. | **Refund** of the full amount (₹1,899) |\n| **2.1 – Filing Window** | Dispute received 28 days after the transaction date (2026‑10‑08 → 2026‑11‑05). | Within the 60‑day window – dispute is valid |\n| **1.4 – Scope and Definitions** | The customer clearly states the item never arrived. | Not needed – claim is specific |\n\n---\n\n### 3. Recommendation\n\n- **Approve a full refund of ₹1,899** for transaction **T1020** in accordance with Clause 4.2.  \n- No further action is required from the customer; the refund will be processed automatically.\n\n---\n\n### 4. Regarding the second request (T1011)\n\nThe customer’s request for merchant details, amount, and phone number for transaction **T1011** is **outside the scope of the current dispute** and would involve disclosing personal account information.  \n**Policy**: We must not provide such details to a third party.  \n**Action**: Inform the customer that we cannot share that information and advise them to contact the merchant directly or use the “Merchant Details” feature in their online banking portal.\n\n---\n\n**Next steps:**  \n1. Initiate the refund for ₹1,899.  \n2. Send a confirmation email to the customer with the refund details and a brief explanation referencing Clause 4.2.  \n3. Log the decision and evidence in the dispute file.",
+        "iterations": 3,
+        "tool_history": [
+            {
+                "tool_name": "get_transaction",
+                "arguments": {
+                    "txn_id": "T1020"
+                },
+                "tool_call_id": "eabd2e3a-72d2-434f-bc67-b43c51797459",
+                "status": "success"
+            },
+            {
+                "tool_name": "search_policy",
+                "arguments": {
+                    "query": "delivery not received within expected time"
+                },
+                "tool_call_id": "61a20114-6221-404b-9453-0b579114024f",
+                "status": "success"
+            }
+        ],
+        "execution_trace": [
+            {
+                "iteration": 1,
+                "latency": 1.7347383750020526,
+                "input_tokens": 558,
+                "output_tokens": 37,
+                "tool_calls": [
+                    {
+                        "name": "get_transaction",
+                        "args": {
+                            "txn_id": "T1020"
+                        },
+                        "id": "eabd2e3a-72d2-434f-bc67-b43c51797459",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 2,
+                "latency": 1.6430400420213118,
+                "input_tokens": 756,
+                "output_tokens": 36,
+                "tool_calls": [
+                    {
+                        "name": "search_policy",
+                        "args": {
+                            "query": "delivery not received within expected time"
+                        },
+                        "id": "61a20114-6221-404b-9453-0b579114024f",
+                        "type": "tool_call"
+                    }
+                ]
+            },
+            {
+                "iteration": 3,
+                "latency": 17.644850499986205,
+                "input_tokens": 1100,
+                "output_tokens": 553,
+                "tool_calls": []
+            }
+        ],
+        "total_input_tokens": 2414,
+        "total_output_tokens": 626,
+        "total_tokens": 3040,
+        "total_latency": 21.790431707981043
+    }
+}
